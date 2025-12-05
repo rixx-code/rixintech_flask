@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RixInTech - A Human Inside the Machine. Documentation of survival, not achievement.">
+    <title>{{ site_name }} - {{ site_tagline }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <div class="logo-icon">R</div>
+                    <span class="logo-text">RixInTech</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#strategy" class="nav-link">Strategy</a>
+                    <a href="#platforms" class="nav-link">Platforms</a>
+                    <a href="#dashboard" class="nav-link">Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background" style="background-image: url('{{ url_for('static', filename='images/hero-bg.png') }}')"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span>{{ site_tagline }}</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    {{ site_name }}<br>
+                    <span class="glow-accent">Surviving AI</span> with Honesty
+                </h1>
+                
+                <p class="hero-description">
+                    Documentation of survival, not achievement. Raw, unfiltered insights into learning Machine Learning, navigating tech careers, and debugging life in 2025.
+                </p>
+                
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">
+                        <span class="btn-icon">▶</span>
+                        Watch First Video
+                    </button>
+                    <button class="btn btn-secondary">
+                        Learn Strategy
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategy Section -->
+    <section id="strategy" class="strategy">
+        <div class="container">
+            <div class="section-header">
+                <h2>Global Distribution Strategy</h2>
+                <p>Reaching audiences worldwide through strategic posting times, multi-platform distribution, and authentic storytelling.</p>
+            </div>
+
+            <div class="cards-grid cards-grid-2">
+                <div class="card">
+                    <div class="card-icon">🌍</div>
+                    <h3>Content Localization</h3>
+                    <p>Universal themes resonate globally. Focus on emotional anchors: ambition, confusion, survival in tech.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">⏰</div>
+                    <h3>Strategic Posting Times</h3>
+                    <p>Post during US peak hours: 6:30-10:30 PM IST (East Coast) or 10:30 PM-2:30 AM IST (West Coast).</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <h3>Brand Identity</h3>
+                    <p>Minimal premium aesthetic with dark tone and golden yellow accent creates instant recognition across platforms.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">📈</div>
+                    <h3>Multi-Platform Reach</h3>
+                    <p>One video, multiple platforms. Maximize reach without relying on a single platform.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platforms Section -->
+    <section id="platforms" class="platforms">
+        <div class="container">
+            <div class="section-header">
+                <h2>Distribution Platforms</h2>
+                <p>Bypass TikTok restrictions. Reach global audiences through these high-impact platforms.</p>
+            </div>
+
+            <div class="cards-grid cards-grid-3">
+                <div class="card platform-card">
+                    <div class="card-icon platform-icon youtube">📺</div>
+                    <h3>YouTube Shorts</h3>
+                    <p>Highest priority. Excellent algorithm for global discovery and monetization.</p>
+                    <div class="platform-reach">Highest Reach →</div>
+                </div>
+
+                <div class="card platform-card">
+                    <div class="card-icon platform-icon instagram">📷</div>
+                    <h3>Instagram Reels</h3>
+                    <p>Strong in USA. Perfect for visually engaging, vibe-driven content.</p>
+                    <div class="platform-reach">High Engagement →</div>
+                </div>
+
+                <div class="card platform-card">
+                    <div class="card-icon platform-icon linkedin">💼</div>
+                    <h3>LinkedIn Video</h3>
+                    <p>Professional audience. Perfect for career-focused, thought-provoking content.</p>
+                    <div class="platform-reach">Professional →</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard">
+        <div class="container">
+            <div class="section-header">
+                <h2>Content Strategy Dashboard</h2>
+                <p>Track posting times, audience engagement, and platform performance in real-time.</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Posting Times -->
+                <div class="dashboard-card">
+                    <h3>⏰ Optimal Posting Times (IST)</h3>
+                    <div class="dashboard-content">
+                        {% for time in posting_times %}
+                        <div class="dashboard-item">
+                            <div class="item-header">
+                                <span class="item-label">{{ time.region }}</span>
+                                <span class="item-value">{{ time.time_ist }}</span>
+                            </div>
+                            <p class="item-description">{{ time.time_local }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Platform Performance -->
+                <div class="dashboard-card">
+                    <h3>📊 Platform Priority</h3>
+                    <div class="dashboard-content">
+                        {% for platform in platform_priorities %}
+                        <div class="dashboard-item">
+                            <div class="item-header">
+                                <span class="item-label">{{ platform.name }}</span>
+                                <span class="item-priority">{{ platform.priority }}</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: {{ platform.percentage }}%"></div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Build Your Brand?</h2>
+                <p>Start with your first video. Follow the strategy. Reach the world.</p>
+                <button class="btn btn-primary">Get Started →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>{{ site_name }}</h4>
+                    <p>A human inside the machine, surviving AI with humor, honesty, and code.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Strategy Guide</a></li>
+                        <li><a href="#">Production Guide</a></li>
+                        <li><a href="#">Scripts</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Platforms</h4>
+                    <ul>
+                        <li><a href="#">YouTube</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">GitHub</a></li>
+                        <li><a href="#">Email</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; {{ current_year }} {{ site_name }}. Built with honesty and code.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
